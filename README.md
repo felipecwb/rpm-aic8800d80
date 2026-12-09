@@ -25,10 +25,14 @@ module.
 
 ## Important prerequisites
 
-- The specs currently use upstream's `main` branch commit
-  `1a2ce4e38e678a0c0d7f6071be415ab74f488240`. This includes upstream's
-  Linux 7.3 firmware-open fallback fix. Devices reporting `chip_mcu_id=1`
-  require upstream's `legacy-mcu1` branch instead.
+- This packaging branch uses upstream's `legacy-mcu1` branch commit
+  `04a6ee95ef799ffaa74d9f1513ffffc1e942f327` for devices reporting
+  `chip_mcu_id=1`. Devices that do not require the legacy MCU1 driver should
+  use this repository's `main` branch instead:
+
+  ```bash
+  git switch main
+  ```
 - **Secure Boot must currently be disabled.** Universal Blue does not publish
   the private key used to sign its official kernel modules, so a local akmod
   cannot sign with that key. `install.sh` refuses installation when Secure Boot
@@ -41,7 +45,7 @@ module.
 Clone this repository and run the build on the Bazzite machine:
 
 ```bash
-git clone https://github.com/felipecwb/rpm-aic8800d80.git
+git clone --branch legacy-mcu1 https://github.com/felipecwb/rpm-aic8800d80.git
 cd rpm-aic8800d80
 ./build.sh
 ./install.sh
@@ -145,4 +149,5 @@ Both specs must always use the same values for:
 
 The source is deliberately pinned to a full commit so a previously built RPM
 always contains reproducible driver source rather than whatever happens to be
-on an upstream branch later.
+on an upstream branch later. The packaging repository's `main` and
+`legacy-mcu1` branches track the corresponding upstream branches independently.

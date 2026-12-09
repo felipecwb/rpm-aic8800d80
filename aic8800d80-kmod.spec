@@ -1,5 +1,5 @@
-%global commit 1a2ce4e38e678a0c0d7f6071be415ab74f488240
-%global commitdate 20261120
+%global commit 04a6ee95ef799ffaa74d9f1513ffffc1e942f327
+%global commitdate 20261130
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global modname aic8800d80
 
@@ -78,5 +78,8 @@ done
 %{?akmod_install}
 
 %changelog
+* Mon Nov 30 2026 Felipe CWB - 1.0.0.git20261130.04a6ee9-1
+- Track the driver source from upstream legacy-mcu1.
+
 * Fri Nov 20 2026 Felipe CWB - 1.0.0.git20261120.1a2ce4e-1
 - Update to upstream main for Linux 7.3 firmware-open fallback.
