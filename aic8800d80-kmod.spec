@@ -1,5 +1,5 @@
-%global commit 1a2ce4e38e678a0c0d7f6071be415ab74f488240
-%global commitdate 20261120
+%global commit 12ee411369f36330c57db7bb77e55a3a31792208
+%global commitdate 20261203
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global modname aic8800d80
 
@@ -78,5 +78,8 @@ done
 %{?akmod_install}
 
 %changelog
+* Thu Dec 03 2026 Felipe CWB - 1.0.0.git20261203.12ee411-1
+- Update the driver source to the latest upstream main.
+
 * Fri Nov 20 2026 Felipe CWB - 1.0.0.git20261120.1a2ce4e-1
 - Update to upstream main for Linux 7.3 firmware-open fallback.

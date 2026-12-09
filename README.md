@@ -26,9 +26,12 @@ module.
 ## Important prerequisites
 
 - The specs currently use upstream's `main` branch commit
-  `1a2ce4e38e678a0c0d7f6071be415ab74f488240`. This includes upstream's
-  Linux 7.3 firmware-open fallback fix. Devices reporting `chip_mcu_id=1`
-  require upstream's `legacy-mcu1` branch instead.
+  `12ee411369f36330c57db7bb77e55a3a31792208`. Devices reporting
+  `chip_mcu_id=1` require this repository's `legacy-mcu1` branch instead:
+
+  ```bash
+  git switch legacy-mcu1
+  ```
 - **Secure Boot must currently be disabled.** Universal Blue does not publish
   the private key used to sign its official kernel modules, so a local akmod
   cannot sign with that key. `install.sh` refuses installation when Secure Boot
@@ -145,4 +148,5 @@ Both specs must always use the same values for:
 
 The source is deliberately pinned to a full commit so a previously built RPM
 always contains reproducible driver source rather than whatever happens to be
-on an upstream branch later.
+on an upstream branch later. The packaging repository's `main` and
+`legacy-mcu1` branches track the corresponding upstream branches independently.
